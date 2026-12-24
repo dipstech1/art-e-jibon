@@ -446,6 +446,14 @@ export const gallery: GalleryItem[] = [
     alt: "Art achievement by Art-e-jibon",
   },
   {
+    id: "achievement-5",
+    title: "Art Achievement",
+    category: "achievements",
+    ratio: "4/5",
+    src: "https://res.cloudinary.com/k0flzfde/image/upload/v1798125069/6f061800-2480-4369-abda-5eeb9fc98e8f.jpg",
+    alt: "Art achievement by Art-e-jibon",
+  },
+  {
     id: "art-class-student-prizes",
     title: "Student Prize Distribution",
     category: "art-class",
