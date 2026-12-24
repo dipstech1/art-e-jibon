@@ -9,8 +9,15 @@ import { siteConfig } from "../config/site";
 export default function Home() {
   useSeo("Art-e-jibon | Art Classes, Fabric & Mehendi Art in Andul, Howrah", "Art-e-jibon is an art studio in Andul, Howrah offering art classes, fabric painting, custom kurta painting, mehendi, wedding artwork and handmade products.", "/");
   const advertisements = gallery.filter((item) => item.category === "advertisements");
+  const heroCategories = ["paintings", "art-class", "fabric-art", "mehendi", "wedding-art", "handmade-products"] as const;
+  const heroItems = heroCategories
+    .map((category) => gallery.find((item) => item.category === category && item.src))
+    .filter((item): item is typeof gallery[number] => Boolean(item));
   const [advertisementPage, setAdvertisementPage] = useState(0);
+  const [heroPage, setHeroPage] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
   const advertisementPageCount = Math.ceil(advertisements.length / 3);
+  const heroPageCount = heroItems.length;
   useEffect(() => {
     if (advertisementPageCount <= 1) return;
     const timer = window.setInterval(() => {
@@ -18,6 +25,21 @@ export default function Home() {
     }, 5000);
     return () => window.clearInterval(timer);
   }, [advertisementPageCount]);
+  useEffect(() => {
+    if (heroPageCount <= 1 || heroPaused) return;
+    const timer = window.setInterval(() => {
+      setHeroPage((current) => (current + 1) % heroPageCount);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [heroPageCount, heroPaused]);
+  useEffect(() => {
+    heroItems.forEach((item) => {
+      if (item.src) {
+        const image = new Image();
+        image.src = item.src;
+      }
+    });
+  }, []);
   const visibleAdvertisements = Array.from(
     { length: Math.min(3, advertisements.length) },
     (_, index) => advertisements[(advertisementPage * 3 + index) % advertisements.length],
@@ -39,10 +61,50 @@ export default function Home() {
           <p className="mt-6 max-w-xl text-lg text-ivory/90">Original artwork and creative experiences, from joyful art classes and hand-painted fabric to mehendi, wedding art and handmade products.</p>
           <div className="mt-8 flex flex-wrap gap-3 [&_a]:bg-ivory [&_a]:text-burgundy [&_a]:border-ivory"><Link to="/gallery" className="btn btn-primary">Explore Our Art</Link><WhatsAppButton variant="ghost" message={generalMessage} /></div>
         </div>
-        {featured[0] && <div className="md:col-span-5 mt-10 md:mt-0">
-          <div className="rotate-2 border-8 border-ivory/95 bg-ivory p-2 shadow-2xl">
-            <div className="aspect-[4/5] overflow-hidden"><ImageOrPlaceholder large item={{ ...featured[0], title: "Featured artwork" }} /></div>
+        {heroItems.length > 0 && <div
+          className="md:col-span-5 mt-10 md:mt-0"
+          onMouseEnter={() => setHeroPaused(true)}
+          onMouseLeave={() => setHeroPaused(false)}
+          onFocus={() => setHeroPaused(true)}
+          onBlur={() => setHeroPaused(false)}
+        >
+          <div className="relative mx-auto max-w-[390px] rotate-2 border-8 border-ivory/95 bg-ivory p-2 shadow-2xl">
+            <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
+              {heroItems.map((item, index) => (
+                <div
+                  key={item.id}
+                  className={`absolute inset-0 transition-all duration-700 ease-out ${
+                    index === heroPage
+                      ? "scale-100 opacity-100 blur-0"
+                      : "pointer-events-none scale-105 opacity-0 blur-sm"
+                  }`}
+                  aria-hidden={index !== heroPage}
+                >
+                  <ImageOrPlaceholder large item={item} />
+                </div>
+              ))}
+              <div
+                key={`progress-${heroPage}`}
+                className="absolute bottom-0 left-0 h-1 bg-[#FFD98A] animate-hero-progress"
+                aria-hidden="true"
+              />
+            </div>
           </div>
+          {heroPageCount > 1 && <div className="mt-7 flex justify-center gap-2" role="tablist" aria-label="Featured artwork">
+            {heroItems.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-label={`Show ${item.title}`}
+                aria-selected={index === heroPage}
+                onClick={() => setHeroPage(index)}
+                className={`h-2.5 rounded-full transition-all ${
+                  index === heroPage ? "w-8 bg-[#FFD98A]" : "w-2.5 bg-ivory/60 hover:bg-ivory"
+                }`}
+              />
+            ))}
+          </div>}
         </div>}
       </div>
     </section>
