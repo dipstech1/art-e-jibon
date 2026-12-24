@@ -29,29 +29,37 @@ export default function Home() {
     setAdvertisementPage((current) => (current + 1) % advertisementPageCount);
   };
   return (<>
-    <section className="mx-auto max-w-6xl px-5 pt-16 pb-20 md:pt-28 md:pb-28 grid md:grid-cols-12 gap-10 items-center">
-      <div className="md:col-span-7">
-        <p className="eyebrow">Art studio · Andul, Howrah</p>
-        <h1 className="text-6xl md:text-8xl mt-4 italic">{siteConfig.tagline}</h1>
-        <p className="mt-6 max-w-xl text-lg text-charcoal/80">Original artwork and creative experiences, from hand-painted fabric and custom kurta designs to mehendi, wedding art and classes for every age.</p>
-        <div className="mt-8 flex flex-wrap gap-3"><Link to="/gallery" className="btn btn-primary">Explore Our Art</Link><WhatsAppButton variant="ghost" message={generalMessage} /></div>
+    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#773E43_0%,#A45A63_48%,#C68D69_100%)] text-ivory">
+      <div className="absolute -left-20 -top-24 h-64 w-64 rounded-full border-[32px] border-ivory/10" aria-hidden="true" />
+      <div className="absolute -bottom-28 right-[-3rem] h-72 w-72 rounded-full bg-[#F2C14E]/20" aria-hidden="true" />
+      <div className="relative mx-auto max-w-6xl px-5 py-16 md:grid md:grid-cols-12 md:items-center md:gap-10 md:py-24">
+        <div className="md:col-span-7">
+          <p className="eyebrow !text-[#FFD98A]">Art studio · Andul, Howrah</p>
+          <h1 className="text-6xl md:text-8xl mt-4 italic !text-ivory">{siteConfig.tagline}</h1>
+          <p className="mt-6 max-w-xl text-lg text-ivory/90">Original artwork and creative experiences, from joyful art classes and hand-painted fabric to mehendi, wedding art and handmade products.</p>
+          <div className="mt-8 flex flex-wrap gap-3 [&_a]:bg-ivory [&_a]:text-burgundy [&_a]:border-ivory"><Link to="/gallery" className="btn btn-primary">Explore Our Art</Link><WhatsAppButton variant="ghost" message={generalMessage} /></div>
+        </div>
+        {featured[0] && <div className="md:col-span-5 mt-10 md:mt-0">
+          <div className="rotate-2 border-8 border-ivory/95 bg-ivory p-2 shadow-2xl">
+            <div className="aspect-[4/5] overflow-hidden"><ImageOrPlaceholder large item={{ ...featured[0], title: "Featured artwork" }} /></div>
+          </div>
+        </div>}
       </div>
-      <div className="md:col-span-5"><div className="aspect-[4/5] border border-terracotta/50 p-3"><div className="h-full"><ImageOrPlaceholder large item={{ ...featured[0], title: "Hero artwork" }} /></div></div></div>
     </section>
-    <section className="bg-white/40"><div className="section"><p className="eyebrow">Featured original artwork</p><h2 className="text-4xl md:text-5xl mt-2">From the studio</h2>
-      <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">{featured.map((f) => <figure key={f.id}><div style={{ aspectRatio: f.ratio }}><ImageOrPlaceholder item={f} /></div></figure>)}</div>
-      <Link to="/gallery" className="btn btn-ghost mt-8">View full gallery</Link></div></section>
-    <section className="section"><p className="eyebrow">What we offer</p><h2 className="text-4xl md:text-5xl mt-2">Services</h2>
-      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-terracotta/40 border border-terracotta/40">
-        {services.map((s) => <Link key={s.id} to={s.to} className="bg-ivory p-7 hover:bg-white transition-colors"><h3 className="text-2xl">{s.title}</h3><p className="text-sm text-charcoal/75 mt-2">{s.blurb}</p><span className="text-sm text-terracotta mt-4 inline-block">Learn more →</span></Link>)}</div></section>
+    <section className="section"><p className="eyebrow">Featured original artwork</p><h2 className="text-4xl md:text-5xl mt-2">From the studio</h2>
+      <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">{featured.map((f, index) => <figure key={f.id} className={`overflow-hidden rounded-2xl border border-terracotta/30 ${index % 2 ? "rotate-1" : "-rotate-1"}`}><div style={{ aspectRatio: f.ratio }}><ImageOrPlaceholder item={f} /></div></figure>)}</div>
+      <Link to="/gallery" className="btn btn-ghost mt-8">View full gallery</Link></section>
+    <section className="section bg-[#FFF7E8]"><p className="eyebrow">What we offer</p><h2 className="text-4xl md:text-5xl mt-2">Creative services</h2>
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {services.map((s, index) => <Link key={s.id} to={s.to} className={`rounded-[2rem] border p-7 transition-transform hover:-translate-y-1 ${index % 2 === 0 ? "border-[#E7A94B]/50 bg-[#FFF7E8]" : "border-[#7E9A68]/50 bg-[#EDF3E7]"}`}><span className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-sm ${index % 2 === 0 ? "bg-[#F2C14E] text-burgundy" : "bg-sage text-ivory"}`}>{String(index + 1).padStart(2, "0")}</span><h3 className="text-2xl mt-5">{s.title}</h3><p className="text-sm text-charcoal/75 mt-2">{s.blurb}</p><span className="text-sm text-terracotta mt-4 inline-block">Learn more →</span></Link>)}</div></section>
     <section className="bg-burgundy text-ivory"><div className="section grid md:grid-cols-2 gap-10 items-center">
       <div><p className="eyebrow">About Art-e-jibon</p><h2 className="!text-ivory text-4xl md:text-5xl mt-2">Art woven into everyday life</h2></div>
       <div><p className="opacity-90">Art-e-jibon is a creative studio in Andul, Howrah, where each piece is made by hand and every project begins with a conversation.</p><Link to="/about" className="btn mt-6 border-ivory text-ivory hover:bg-ivory hover:text-burgundy">Our story</Link></div></div></section>
-    <section className="section"><p className="eyebrow">Art Class Highlights</p><h2 className="text-4xl md:text-5xl mt-2">Opportunities for every young artist</h2>
-      <div className="mt-8 grid md:grid-cols-2 gap-px bg-terracotta/40 border border-terracotta/40">
-        <div className="bg-ivory p-7"><p className="text-sm font-semibold text-terracotta">01 · Professional Art Examination</p><p className="mt-3 text-charcoal/80">Students can take professional art examinations, with all arrangements handled by us. Every winner receives a medal.</p></div>
-        <div className="bg-ivory p-7"><p className="text-sm font-semibold text-terracotta">02 · Art Exhibition</p><p className="mt-3 text-charcoal/80">Every student gets the opportunity to participate in art exhibitions and share their work with a wider audience.</p></div>
-      </div></section>
+    <section className="bg-burgundy text-ivory"><div className="section"><p className="eyebrow !text-[#FFD98A]">Art Class Highlights</p><h2 className="text-4xl md:text-5xl mt-2 !text-ivory">Opportunities for every young artist</h2>
+      <div className="mt-8 grid md:grid-cols-2 gap-5">
+        <div className="rounded-[2rem] border border-ivory/30 bg-[#F2C14E] p-7 text-charcoal md:p-9"><p className="text-sm font-bold uppercase tracking-[0.15em] text-burgundy">01 · Professional Art Examination</p><p className="mt-4 text-charcoal/85">Students can take professional art examinations, with all arrangements handled by us. Every winner receives a medal.</p></div>
+        <div className="rounded-[2rem] border border-ivory/30 bg-[#7E9A68] p-7 md:p-9"><p className="text-sm font-bold uppercase tracking-[0.15em] text-[#FFF3C4]">02 · Art Exhibition</p><p className="mt-4 text-ivory/90">Every student gets the opportunity to participate in art exhibitions and share their work with a wider audience.</p></div>
+      </div></div></section>
     {advertisements.length > 0 && <section className="section"><p className="eyebrow">Promotional artwork</p><h2 className="text-4xl md:text-5xl mt-2">Advertisements</h2>
       <p className="mt-4 max-w-2xl text-charcoal/75">Custom advertisement designs for social media, promotions and studio campaigns.</p>
       <div className="mt-8" aria-roledescription="carousel" aria-label="Advertisement designs">
