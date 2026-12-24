@@ -1,0 +1,13 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@layer base{html{scroll-behavior:smooth}body{@apply bg-ivory text-charcoal font-sans antialiased}
+h1,h2,h3{@apply font-display text-burgundy leading-tight}
+:focus-visible{outline:2px solid #C68D69;outline-offset:3px}}
+@layer components{
+.btn{@apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium tracking-wide transition-colors border}
+.btn-primary{@apply bg-burgundy text-ivory border-burgundy hover:bg-sage hover:border-sage}
+.btn-ghost{@apply border-burgundy text-burgundy hover:bg-burgundy hover:text-ivory}
+.eyebrow{@apply text-xs uppercase tracking-[0.25em] text-terracotta font-medium}
+.section{@apply mx-auto max-w-6xl px-5 py-16 md:py-24}}
+@keyframes advertisement-slide-fade{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+.animate-advertisement-slide-fade{animation:advertisement-slide-fade 600ms ease-out both}
+@media(prefers-reduced-motion:reduce){.animate-advertisement-slide-fade{animation:none}}
