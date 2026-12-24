@@ -24,19 +24,21 @@ export default function Contact() {
   const f = "w-full border border-terracotta/60 bg-white/60 px-4 py-3 focus:border-burgundy";
   const valid = Object.keys(errors).length === 0;
   const link = wa();
-  return (<div className="section grid md:grid-cols-12 gap-12">
-    <div className="md:col-span-5"><p className="eyebrow">Contact & Booking</p><h1 className="text-5xl mt-2">Let’s talk about your idea</h1>
-      <p className="mt-4 text-charcoal/80">Location: {siteConfig.location}. Opening hours, prices and a street address will be added once confirmed.</p>
+  return (<section className="relative overflow-hidden bg-[linear-gradient(135deg,#394C3D_0%,#667A55_100%)] text-ivory">
+    <div className="absolute -right-20 -bottom-24 h-64 w-64 rounded-full bg-[#F2C14E]/15" aria-hidden="true" />
+    <div className="section relative grid md:grid-cols-12 gap-12">
+    <div className="md:col-span-5"><p className="eyebrow !text-[#FFD98A]">Contact & Booking</p><h1 className="text-5xl mt-2 !text-ivory">Let’s talk about your idea</h1>
+      <p className="mt-4 text-ivory/85">Location: {siteConfig.location}. Opening hours, prices and a street address will be added once confirmed.</p>
       <div className="mt-6">
         <p className="text-sm font-medium">Follow Art-e-jibon</p>
-        <div className="mt-3 flex flex-wrap gap-3">
-          <a className="btn btn-ghost inline-flex items-center gap-2" href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer"><YouTubeIcon />YouTube</a>
-          <a className="btn btn-ghost inline-flex items-center gap-2" href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer"><InstagramIcon />Instagram</a>
-          <a className="btn btn-ghost inline-flex items-center gap-2" href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer"><FacebookIcon />Facebook</a>
+        <div className="mt-3 flex flex-wrap gap-3 [&_a]:border-ivory [&_a]:text-ivory [&_a]:hover:border-[#FFD98A] [&_a]:hover:bg-[#FFD98A] [&_a]:hover:text-burgundy">
+          <a className="btn btn-ghost inline-flex items-center gap-2" href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer"><YouTubeIcon className="h-5 w-5" />YouTube</a>
+          <a className="btn btn-ghost inline-flex items-center gap-2" href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer"><InstagramIcon className="h-5 w-5" />Instagram</a>
+          <a className="btn btn-ghost inline-flex items-center gap-2" href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer"><FacebookIcon className="h-5 w-5" />Facebook</a>
         </div>
       </div>
       {!hasWhatsApp() && <p id="whatsapp-setup" role="note" className="mt-6 border border-terracotta p-4 text-sm bg-white/50">WhatsApp is not set up yet. The studio phone number has not been added, so WhatsApp buttons cannot open a chat for now.</p>}</div>
-    <form noValidate onSubmit={submit} className="md:col-span-7 space-y-5" aria-describedby="form-note">
+    <form noValidate onSubmit={submit} className="md:col-span-7 space-y-5 rounded-[2rem] border border-ivory/30 bg-ivory p-6 text-charcoal md:p-8" aria-describedby="form-note">
       {([["name", "Name", "text"], ["phone", "Phone", "tel"]] as const).map(([k, l, t]) => (<div key={k}><label htmlFor={k} className="text-sm font-medium">{l}</label>
         <input id={k} type={t} className={f} value={v[k]} onChange={(e) => setV({ ...v, [k]: e.target.value })} aria-invalid={!!errors[k]} />{errors[k] && <p className="text-sm text-burgundy mt-1" role="alert">{errors[k]}</p>}</div>))}
       <div><label htmlFor="service" className="text-sm font-medium">Service</label>
@@ -52,5 +54,5 @@ export default function Contact() {
       {!siteConfig.formEndpoint && !hasWhatsApp() && valid && Object.keys(errors).length === 0 && v.name && <p role="status" className="text-sm">Your details look valid, but nothing has been sent: no form backend or WhatsApp number is configured yet.</p>}
       {status === "sent" && <p role="status" className="border border-sage p-4 text-sage">Thank you. Your enquiry has been sent.</p>}
       {status === "failed" && <p role="alert" className="border border-burgundy p-4 text-burgundy">Sorry, something went wrong and your enquiry was not sent. Please try again or use WhatsApp.</p>}
-    </form></div>);
+    </form></div></section>);
 }

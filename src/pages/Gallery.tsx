@@ -9,8 +9,12 @@ export default function Gallery() {
   const items = gallery.filter((g) => cat === "all" || g.category === cat);
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
   const chip = (on: boolean) => `px-4 py-2 text-sm border ${on ? "bg-burgundy text-ivory border-burgundy" : "border-terracotta/60 hover:border-burgundy"}`;
-  return (<div className="section">
-    <p className="eyebrow">Art Gallery</p><h1 className="text-5xl md:text-6xl mt-2">Original work, by hand</h1>
+  return (<div>
+    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#773E43_0%,#A45A63_52%,#C68D69_100%)] text-ivory">
+      <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full border-[28px] border-ivory/10" aria-hidden="true" />
+      <div className="relative section"><p className="eyebrow !text-[#FFD98A]">Art Gallery</p><h1 className="mt-2 max-w-3xl !text-ivory text-5xl md:text-6xl">Original work, by hand</h1><p className="mt-5 max-w-xl text-lg text-ivory/90">Explore paintings, fabric art, mehendi, wedding artwork, handmade products and memorable achievements.</p></div>
+    </section>
+    <div className="section">
     <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
       <button className={chip(cat === "all")} onClick={() => setCat("all")} aria-pressed={cat === "all"}>All</button>
       {(Object.keys(categoryLabels) as Category[]).map((c) => <button key={c} className={chip(cat === c)} aria-pressed={cat === c} onClick={() => setCat(c)}>{categoryLabels[c]}</button>)}</div>
@@ -23,5 +27,6 @@ export default function Gallery() {
         <div style={{ aspectRatio: open.ratio }} className="max-h-[70vh] mx-auto"><ImageOrPlaceholder large item={open} /></div>
         <div className="flex items-center justify-between mt-4 gap-3 flex-wrap"><p className="font-display text-xl text-burgundy">{open.title}</p>
           <div className="flex gap-2"><WhatsAppButton label="Enquire about this" message={`Hello Art-e-jibon! I'm interested in "${open.title}" (${categoryLabels[open.category]}).`} /><button className="btn btn-ghost" autoFocus onClick={() => setOpen(null)}>Close</button></div></div></div></div>}
+    </div>
   </div>);
 }

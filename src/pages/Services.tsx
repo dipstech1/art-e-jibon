@@ -5,18 +5,45 @@ import { gallery, type Category } from "../data/gallery";
 interface Offer { title: string; text: string; message: string }
 function ServicePage({ eyebrow, h1, intro, offers, highlights, cats, seo, path }: { eyebrow: string; h1: string; intro: string; offers: Offer[]; highlights?: Offer[]; cats: Category[]; seo: [string, string]; path: string }) {
   useSeo(seo[0], seo[1], path);
+  const examples = gallery.filter((item) => cats.includes(item.category)).slice(0, 6);
   return (<>
-    <section className="section"><p className="eyebrow">{eyebrow}</p><h1 className="text-5xl md:text-7xl mt-2 max-w-3xl">{h1}</h1><p className="mt-6 max-w-2xl text-lg text-charcoal/80">{intro}</p>
-      <div className="mt-8"><WhatsAppButton message={offers[0].message} service="general" /></div></section>
-    <section className="bg-white/40"><div className="section grid md:grid-cols-2 gap-6">{offers.map((o) => (
-      <article key={o.title} className="border border-terracotta/40 bg-ivory p-7"><h2 className="text-3xl">{o.title}</h2><p className="mt-3 text-charcoal/80">{o.text}</p>
-        <div className="mt-5"><WhatsAppButton variant="ghost" label={`Enquire about ${o.title}`} message={o.message} /></div></article>))}</div></section>
-    {highlights && <section className="bg-burgundy text-ivory"><div className="section"><p className="eyebrow !text-ivory/80">What makes our classes special</p><h2 className="!text-ivory text-4xl md:text-5xl mt-2">More opportunities for every student</h2>
-      <div className="mt-8 grid md:grid-cols-2 gap-4">{highlights.map((highlight) => (
-        <article key={highlight.title} className="border border-ivory/40 bg-ivory/10 p-7"><h3 className="text-2xl text-ivory">{highlight.title}</h3><p className="mt-3 text-ivory/85">{highlight.text}</p>
-          <div className="mt-5"><WhatsAppButton variant="ghost" label={`Enquire about ${highlight.title}`} message={highlight.message} /></div></article>))}</div></div></section>}
-    <section className="section"><h2 className="text-3xl">Examples</h2>
-      <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4">{gallery.filter((item) => cats.includes(item.category)).slice(0, 6).map((item) => <div key={item.id} style={{ aspectRatio: item.ratio }}><ImageOrPlaceholder item={item} /></div>)}</div></section>
+    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#394C3D_0%,#667A55_52%,#C68D69_100%)] text-ivory">
+      <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full border-[32px] border-ivory/10" aria-hidden="true" />
+      <div className="absolute -bottom-28 left-8 h-52 w-52 rounded-full bg-[#F2C14E]/15" aria-hidden="true" />
+      <div className="relative mx-auto max-w-6xl px-5 py-16 md:grid md:grid-cols-12 md:items-center md:gap-10 md:py-24">
+        <div className="md:col-span-7">
+          <p className="eyebrow !text-[#FFD98A]">{eyebrow}</p>
+          <h1 className="mt-3 max-w-3xl !text-ivory text-5xl md:text-7xl">{h1}</h1>
+          <p className="mt-6 max-w-xl text-lg text-ivory/90">{intro}</p>
+          <div className="mt-8 [&_a]:bg-ivory [&_a]:text-sage [&_a]:border-ivory"><WhatsAppButton label="Enquire on WhatsApp" message={offers[0].message} /></div>
+        </div>
+        {examples[0] && <div className="mt-10 md:col-span-5 md:mt-0">
+          <div className="-rotate-2 border-8 border-ivory/95 bg-ivory p-2 shadow-2xl">
+            <div className="aspect-[4/5] overflow-hidden"><ImageOrPlaceholder large item={examples[0]} /></div>
+          </div>
+        </div>}
+      </div>
+    </section>
+    <section className="section">
+      <p className="eyebrow">Made for you</p>
+      <h2 className="mt-2 text-4xl md:text-5xl">Choose your experience</h2>
+      <div className="mt-8 grid md:grid-cols-2 gap-5">{offers.map((o, index) => (
+        <article key={o.title} className={`rounded-[2rem] border p-7 md:p-9 ${index % 2 === 0 ? "border-[#E7A94B]/50 bg-[#FFF7E8]" : "border-[#7E9A68]/50 bg-[#EDF3E7]"}`}>
+          <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full text-xl ${index % 2 === 0 ? "bg-[#F2C14E] text-burgundy" : "bg-sage text-ivory"}`}>{String(index + 1).padStart(2, "0")}</span>
+          <h3 className="mt-5 text-3xl">{o.title}</h3><p className="mt-3 text-charcoal/80">{o.text}</p>
+          <div className="mt-6"><WhatsAppButton variant="ghost" label={`Enquire about ${o.title}`} message={o.message} /></div>
+        </article>))}</div>
+    </section>
+    {highlights && <section className="bg-burgundy text-ivory"><div className="section"><p className="eyebrow !text-[#FFD98A]">Special opportunities</p><h2 className="mt-2 !text-ivory text-4xl md:text-5xl">More ways to create and shine</h2>
+      <div className="mt-8 grid md:grid-cols-2 gap-5">{highlights.map((highlight) => (
+        <article key={highlight.title} className="rounded-[2rem] border border-ivory/30 bg-ivory/10 p-7 md:p-9"><h3 className="text-3xl !text-ivory">{highlight.title}</h3><p className="mt-3 text-ivory/85">{highlight.text}</p>
+          <div className="mt-6 [&_a]:border-ivory [&_a]:text-ivory [&_a]:hover:bg-ivory [&_a]:hover:text-sage"><WhatsAppButton variant="ghost" label={`Enquire about ${highlight.title}`} message={highlight.message} /></div></article>))}</div></div></section>}
+    <section className="section">
+      <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">A closer look</p><h2 className="mt-2 text-4xl md:text-5xl">Examples from the studio</h2></div></div>
+      {examples.length > 0 ? <div className="mt-8 columns-2 gap-4 md:columns-3">{examples.map((item, index) => (
+        <div key={item.id} className={`mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-terracotta/30 ${index % 3 === 1 ? "rotate-1" : ""}`} style={{ aspectRatio: item.ratio }}><ImageOrPlaceholder item={item} /></div>
+      ))}</div> : <p className="mt-8 text-charcoal/70">More original work will appear here soon.</p>}
+    </section>
   </>);
 }
 export const ArtClasses = () => {
