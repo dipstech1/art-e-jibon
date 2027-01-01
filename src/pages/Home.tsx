@@ -32,14 +32,6 @@ export default function Home() {
     }, 4500);
     return () => window.clearInterval(timer);
   }, [heroPageCount, heroPaused]);
-  useEffect(() => {
-    heroItems.forEach((item) => {
-      if (item.src) {
-        const image = new Image();
-        image.src = item.src;
-      }
-    });
-  }, []);
   const visibleAdvertisements = Array.from(
     { length: Math.min(3, advertisements.length) },
     (_, index) => advertisements[(advertisementPage * 3 + index) % advertisements.length],
@@ -70,19 +62,9 @@ export default function Home() {
         >
           <div className="relative mx-auto max-w-[390px] rotate-2 border-8 border-ivory/95 bg-ivory p-2 shadow-2xl">
             <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
-              {heroItems.map((item, index) => (
-                <div
-                  key={item.id}
-                  className={`absolute inset-0 transition-all duration-700 ease-out ${
-                    index === heroPage
-                      ? "scale-100 opacity-100 blur-0"
-                      : "pointer-events-none scale-105 opacity-0 blur-sm"
-                  }`}
-                  aria-hidden={index !== heroPage}
-                >
-                  <ImageOrPlaceholder large item={item} />
-                </div>
-              ))}
+              <div key={heroItems[heroPage].id} className="absolute inset-0">
+                <ImageOrPlaceholder large item={heroItems[heroPage]} priority />
+              </div>
               <div
                 key={`progress-${heroPage}`}
                 className="absolute bottom-0 left-0 h-1 bg-[#FFD98A] animate-hero-progress"

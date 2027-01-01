@@ -74,7 +74,7 @@ export const gallery: GalleryItem[] = [
     title: "Red Kurta with Geometric Art",
     category: "fabric-art",
     ratio: "3/5",
-    src: "/images/punjabi-designs/06_red_kurta_geometric_art.png",
+    src: "/images/punjabi-designs/06_red_kurta_geometric_art.jpg",
     alt: "Red kurta with white hand-painted geometric patterns",
   },
   {
@@ -82,7 +82,7 @@ export const gallery: GalleryItem[] = [
     title: "Mustard Kurta with Tabla Design",
     category: "fabric-art",
     ratio: "3/4",
-    src: "/images/punjabi-designs/07_punjabli_table_design.png",
+    src: "/images/punjabi-designs/07_punjabli_table_design.jpg",
     alt: "Mustard kurta with a hand-painted tabla design",
   },
   {
@@ -90,7 +90,7 @@ export const gallery: GalleryItem[] = [
     title: "Blue Kurta with Krishna Design",
     category: "fabric-art",
     ratio: "3/4",
-    src: "/images/punjabi-designs/08_krishna_design.png",
+    src: "/images/punjabi-designs/08_krishna_design.jpg",
     alt: "Blue kurta with a hand-painted Krishna flute and peacock feather",
   },
   {
@@ -98,7 +98,7 @@ export const gallery: GalleryItem[] = [
     title: "Punjabi with kalka design",
     category: "fabric-art",
     ratio: "3/4",
-    src: "/images/punjabi-designs/09_kalka_design.png",
+    src: "/images/punjabi-designs/09_kalka_design.jpg",
     alt: "",
   },
   {

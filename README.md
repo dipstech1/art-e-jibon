@@ -5,6 +5,6 @@ Run: `npm install && npm run dev` (dev) or `npm run build && npm run preview` (p
 - `src/config/site.ts`: `whatsappNumber` (digits with country code, e.g. 91XXXXXXXXXX) and optional `formEndpoint`.
 - `src/data/gallery.ts`: add your artwork (images go in `public/images/<category>/`).
 - `index.html`: add verified address, phone, hours and URL to the LocalBusiness JSON-LD.
-- Domain: `SITE_URL=https://yourdomain.com npm run build` regenerates sitemap.xml and robots.txt; set `VITE_SITE_URL` too.
-- Logo: replace `public/images/brand/art-e-jibon-logo.jpg` (200x200 now) with a higher-resolution file.
+- Domain: set `SITE_URL` and `VITE_SITE_URL` to your real domain when building for deployment; this generates the sitemap and page canonical URLs.
+- Logo: replace `public/images/brand/art-e-jibon-logo.png` with a higher-resolution file if needed.
 - Hosting must serve index.html for all routes (SPA fallback).
