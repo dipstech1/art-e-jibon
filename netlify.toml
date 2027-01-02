@@ -1,0 +1,9 @@
+[build.environment]
+  SITE_URL = "https://artejibon.com"
+  VITE_SITE_URL = "https://artejibon.com"
+
+[[redirects]]
+  from = "https://deft-begonia-ecbe66.netlify.app/*"
+  to = "https://artejibon.com/:splat"
+  status = 301
+  force = true

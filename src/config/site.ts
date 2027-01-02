@@ -7,8 +7,7 @@ export const siteConfig = {
   whatsappNumber: "919330693392",
   // Optional form backend (e.g. a Formspree-style URL). Leave "" until one exists.
   formEndpoint: "",
-  // Set VITE_SITE_URL (and SITE_URL for the sitemap) when your domain is live.
-  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined) || window.location.origin,
+  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined) || "https://artejibon.com",
   logo: "/images/brand/art-e-jibon-logo.png",
   social: {
     youtube: "https://www.youtube.com/@art-e-jibon/shorts",
